@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { ThemeToggleButton } from "@/hooks/use-theme";
 import { ChevronDown, Clock, Rocket, Share } from "lucide-react";
 
 export function TopBar() {
@@ -52,7 +52,7 @@ export function TopBar() {
             <Share className="mr-2 h-4 w-4" />
             <span className="hidden sm:inline">Share</span>
           </Button>
-          <ThemeToggle />
+          <ThemeToggleButton />
         </div>
       </div>
     </div>
