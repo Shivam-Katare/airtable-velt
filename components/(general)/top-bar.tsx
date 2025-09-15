@@ -146,15 +146,15 @@ export function TopBar() {
 
         {/* Right side */}
         <div className="flex items-center space-x-1 md:space-x-3">
-          <Button variant="ghost" size="sm" className="text-sm">
+          <Button variant="ghost" size="sm" className="max-md:hidden text-sm">
             <Rocket className="mr-2 h-4 w-4" />
             Launch
           </Button>
-          <Button className="bg-orange-600 hover:bg-orange-700 text-white text-sm h-8">
+          <Button className="bg-orange-600 hover:bg-orange-700 text-white text-sm h-8 max-md:hidden">
             <Share className="mr-2 h-4 w-4" />
-            <span className="hidden sm:inline">Share</span>
+            <span className="">Share</span>
           </Button>
-          <div className="hidden lg:flex items-center space-x-3">
+          <div className="flex items-center space-x-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -221,7 +221,10 @@ export function TopBar() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            <div className="max-md:hidden">
+
             <VeltPresence />
+            </div>
             <VeltNotificationsTool darkMode={theme === "dark"} />
           </div>
           <ThemeToggleButton />
