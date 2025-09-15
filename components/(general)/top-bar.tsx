@@ -86,11 +86,11 @@ export function TopBar() {
         console.log("Velt user identified:", veltUser.userId);
         await client.setDocuments([
           {
-            id: "linearStyleEditor",
-            metadata: { documentName: "linearStyleEditor" },
+            id: "table-header-inventory",
+            metadata: { documentName: "table-header-inventory" },
           },
         ]);
-        console.log("Velt documents set: linearStyleEditor");
+        console.log("Velt documents set: table-header-inventory");
       } catch (error) {
         console.error("Error initializing Velt:", error);
       } finally {

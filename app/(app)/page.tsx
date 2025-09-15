@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { TopBar } from "@/components/top-bar";
-import { SecondaryToolbar } from "@/components/secondary-toolbar";
-import { Sidebar } from "@/components/sidebar";
-import { TableToolbar } from "@/components/table-toolbar";
-import { DataGrid } from "@/components/data-grid";
+import { TopBar } from "@/components/(general)/top-bar";
+import { SecondaryToolbar } from "@/components/(general)/secondary-toolbar";
+import { Sidebar } from "@/components/(general)/sidebar";
+import { TableToolbar } from "@/components/(general)/table-toolbar";
+import DataGrid  from "@/components/(general)/data-grid";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
