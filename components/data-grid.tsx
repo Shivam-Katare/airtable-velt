@@ -1,16 +1,19 @@
 "use client";
 
 import { AgGridReact } from "ag-grid-react";
-import { ModuleRegistry, AllCommunityModule } from "ag-grid-community";
+import {
+  ModuleRegistry,
+  AllCommunityModule,
+  GridOptions,
+} from "ag-grid-community";
 import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-alpine.css";
 import { ColDef } from "ag-grid-community";
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import useTheme from "@/hooks/use-theme";
 // import { Plus } from 'lucide-react';
 
-// Register AG Grid modules
 ModuleRegistry.registerModules([AllCommunityModule]);
 
 interface RowData {
@@ -24,9 +27,6 @@ interface RowData {
 }
 
 export function DataGrid() {
-
-  const { theme } = useTheme();
-
   const [rowData] = useState<RowData[]>([
     {
       id: 1,
@@ -210,6 +210,8 @@ export function DataGrid() {
     },
   ]);
 
+  const gridRef = useRef<AgGridReact>(null);
+
   const columnDefs: ColDef[] = useMemo(
     () => [
       {
@@ -281,9 +283,7 @@ export function DataGrid() {
         field: "attachmentSummary",
         width: 200,
         cellRenderer: (params: any) => (
-          <div className="text-sm text-muted-foreground py-2">
-            {params.value}
-          </div>
+          <div className="text-sm py-2">{params.value}</div>
         ),
         headerComponentParams: {
           template:
@@ -294,16 +294,20 @@ export function DataGrid() {
     []
   );
 
-  const defaultColDef = useMemo(
+  const gridOptions = useMemo<GridOptions>(
     () => ({
-      resizable: true,
-      sortable: true,
-      filter: false,
-      editable: false,
+      suppressDragLeaveHidesColumns: true,
+      suppressScrollOnNewData: true,
+      suppressMenuHide: true,
+      rowSelection: "multiple",
+      suppressColumnVirtualisation: true,
+      suppressRowVirtualisation: false,
+      animateRows: false,
+      enableCellTextSelection: true,
     }),
     []
   );
-
+  const { theme } = useTheme();
   return (
     <div className="flex-1 flex flex-col">
       <div
@@ -312,18 +316,18 @@ export function DataGrid() {
         } flex-1`}
       >
         <AgGridReact
+          ref={gridRef}
           rowData={rowData}
           columnDefs={columnDefs}
-          defaultColDef={defaultColDef}
-          theme="legacy"
+          gridOptions={gridOptions}
+          headerHeight={36}
           rowHeight={40}
-          headerHeight={40}
-          animateRows={true}
-          rowSelection="multiple"
-          suppressRowHoverHighlight={false}
-          suppressColumnVirtualisation={true}
-          enableCellTextSelection={true}
-          ensureDomOrder={true}
+          theme={"legacy"}
+          suppressCellFocus={true}
+          suppressMovableColumns={true}
+          suppressFieldDotNotation={true}
+          debounceVerticalScrollbar={true}
+          suppressContextMenu={true}
         />
       </div>
 
@@ -338,9 +342,59 @@ export function DataGrid() {
             {/*<Plus className="mr-2 h-4 w-4" />*/}
             Add...
           </Button>
-          <span className="text-sm text-muted-foreground ml-4">3 records</span>
+          <span className="text-sm text-muted-foreground ml-4">
+            {rowData.length} records
+          </span>
         </div>
       </div>
     </div>
   );
 }
+
+const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
+  value: string;
+  node: {
+    rowIndex: string;
+    setDataValue: (v1: string, v2: string) => void;
+  };
+  colDef: {
+    field: string;
+  };
+}) {
+  const [value, setValue] = useState(params.value);
+  const cellId = `cell-${params.node.rowIndex}-${params.colDef.field}`;
+  const hasData = value && value.toString().trim() !== "";
+
+  const onBlur = useCallback(() => {
+    params.node.setDataValue(params.colDef.field, value);
+  }, [value, params]);
+
+  return (
+    <div
+      className={`relative w-full h-full group`}
+      id={cellId}
+      data-velt-target-comment-element-id={cellId}
+    >
+      <input
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onBlur={onBlur}
+        className="w-full h-full focus:outline-none bg-transparent text-sm px-2 pr-9" // Consistent padding-right
+        style={{
+          fontFamily: "Arial, sans-serif",
+          boxSizing: "border-box",
+        }}
+      />
+      {hasData && (
+        <div className="absolute top-1 right-2 h-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-2">
+          <div className="rounded-full transition-colors cursor-pointer">
+            {/* <VeltCommentTool
+              targetElementId={cellId}
+              style={{ width: "18px", height: "18px" }}
+            /> */}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+});

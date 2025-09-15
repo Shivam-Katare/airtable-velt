@@ -97,13 +97,13 @@
 }
 
 .ag-theme-alpine-dark {
-  --ag-background-color: hsl(var(--background));
+  --ag-background-color:#0a0a0a !important;
   --ag-foreground-color: hsl(var(--foreground));
   --ag-data-color: hsl(var(--foreground));
   --ag-border-color: hsl(var(--border));
-  --ag-header-background-color: hsl(var(--muted));
+  --ag-header-background-color:#0a0a0a !important;
   --ag-header-foreground-color: hsl(var(--foreground));
-  --ag-odd-row-background-color: hsl(var(--background));
+  --ag-odd-row-background-color: #0a0a0a !important;
   --ag-row-hover-color: hsl(var(--muted));
   --ag-selected-row-background-color: hsl(var(--accent));
   --ag-cell-horizontal-border: hsl(var(--border));
@@ -182,3 +182,5 @@
 .ag-body-horizontal-scroll-viewport::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--foreground));
 }
+
+
