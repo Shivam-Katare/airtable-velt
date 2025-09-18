@@ -4,6 +4,7 @@ const rowdata = [
     name: "Website Redesign",
     notes: "Complete homepage",
     assignee: "John Smith",
+    assigneeColor: "#3B82F6", // Hex color
     status: "In Progress",
     attachments: "3 files",
     attachmentSummary: "Design files",
@@ -13,6 +14,7 @@ const rowdata = [
     name: "Mobile App Development",
     notes: "iOS versions",
     assignee: "Sarah Johnson",
+    assigneeColor: "#10B981", // Hex color
     status: "Todo",
     attachments: "1 file",
     attachmentSummary: "Requirements document",
@@ -22,6 +24,7 @@ const rowdata = [
     name: "Database Migration",
     notes: "Move to new cloud",
     assignee: "Mike Chen",
+    assigneeColor: "#EF4444", // Hex color
     status: "Done",
     attachments: "5 files",
     attachmentSummary: "Migration & backups",
@@ -31,6 +34,7 @@ const rowdata = [
     name: "User Authentication",
     notes: "Implement OAuth & 2FA",
     assignee: "Emily Davis",
+    assigneeColor: "#8B5CF6", // Hex color
     status: "In Progress",
     attachments: "2 files",
     attachmentSummary: "Security documentation",
@@ -40,6 +44,7 @@ const rowdata = [
     name: "API Documentation",
     notes: "Update REST API docs",
     assignee: "David Wilson",
+    assigneeColor: "#F97316", // Hex color
     status: "Todo",
     attachments: "3 files",
     attachmentSummary: "Required field(s)",
@@ -49,6 +54,7 @@ const rowdata = [
     name: "Performance Testing",
     notes: "Load testing for 10k users",
     assignee: "Lisa Brown",
+    assigneeColor: "#EC4899", // Hex color
     status: "In Progress",
     attachments: "4 files",
     attachmentSummary: "Test results & reports",
@@ -58,6 +64,7 @@ const rowdata = [
     name: "Security Audit",
     notes: "Third-party security review",
     assignee: "Robert Taylor",
+    assigneeColor: "#14B8A6", // Hex color
     status: "Done",
     attachments: "7 files",
     attachmentSummary: "Audit reports & fixes",
@@ -67,6 +74,7 @@ const rowdata = [
     name: "Content Management",
     notes: "CMS integration & setup",
     assignee: "Jennifer Lee",
+    assigneeColor: "#F59E0B", // Hex color
     status: "Todo",
     attachments: "1 file",
     attachmentSummary: "CMS requirements",
@@ -75,7 +83,8 @@ const rowdata = [
     id: 9,
     name: "Email Templates",
     notes: "Design notification emails",
-    assignee: "Mark &erson",
+    assignee: "Mark Anderson",
+    assigneeColor: "#4F46E5", // Hex color
     status: "In Progress",
     attachments: "3 files",
     attachmentSummary: "HTML templates & assets",
@@ -84,7 +93,8 @@ const rowdata = [
     id: 10,
     name: "Analytics Setup",
     notes: "Google Analytics 4",
-    assignee: "Am&a White",
+    assignee: "Amanda White",
+    assigneeColor: "#6B7280", // Hex color
     status: "Done",
     attachments: "2 files",
     attachmentSummary: "Configuration files",
@@ -94,6 +104,7 @@ const rowdata = [
     name: "Payment Integration",
     notes: "Stripe & PayPal setup",
     assignee: "Chris Martin",
+    assigneeColor: "#EF4444", // Hex color
     status: "Todo",
     attachments: "2 files",
     attachmentSummary: "Required field(s)",
@@ -103,6 +114,7 @@ const rowdata = [
     name: "Social Media Integration",
     notes: "Facebook & Twitter APIs",
     assignee: "Jessica Garcia",
+    assigneeColor: "#8B5CF6", // Hex color
     status: "In Progress",
     attachments: "2 files",
     attachmentSummary: "API documentation",
@@ -112,6 +124,7 @@ const rowdata = [
     name: "Backup System",
     notes: "Automated daily backups",
     assignee: "Kevin Rodriguez",
+    assigneeColor: "#3B82F6", // Hex color
     status: "Done",
     attachments: "3 files",
     attachmentSummary: "Backup scripts & logs",
@@ -121,6 +134,7 @@ const rowdata = [
     name: "User Onboarding",
     notes: "Tutorial flow",
     assignee: "Michelle Thompson",
+    assigneeColor: "#EC4899", // Hex color
     status: "Todo",
     attachments: "1 file",
     attachmentSummary: "User flow diagrams",
@@ -130,6 +144,7 @@ const rowdata = [
     name: "Search Functionality",
     notes: "Elasticsearch",
     assignee: "Daniel Martinez",
+    assigneeColor: "#10B981", // Hex color
     status: "In Progress",
     attachments: "4 files",
     attachmentSummary: "Search configs & indexes",
@@ -139,6 +154,7 @@ const rowdata = [
     name: "Notification System",
     notes: "Email notifications",
     assignee: "Rachel Clark",
+    assigneeColor: "#F59E0B", // Hex color
     status: "Todo",
     attachments: "2 files",
     attachmentSummary: "Notification templates",
@@ -148,6 +164,7 @@ const rowdata = [
     name: "Data Visualization",
     notes: "Charts widgets",
     assignee: "Steven Lewis",
+    assigneeColor: "#4F46E5", // Hex color
     status: "In Progress",
     attachments: "5 files",
     attachmentSummary: "Chart components & data",
@@ -157,24 +174,27 @@ const rowdata = [
     name: "Internationalization",
     notes: "Multi-language support",
     assignee: "Nicole Walker",
+    assigneeColor: "#14B8A6", // Hex color
     status: "Todo",
     attachments: "1 file",
     attachmentSummary: "Translation requirements",
   },
   {
     id: 19,
-    name: "Error H&ling",
+    name: "Error Handling",
     notes: "Global error management",
     assignee: "Brian Hall",
+    assigneeColor: "#F97316", // Hex color
     status: "Done",
     attachments: "3 files",
-    attachmentSummary: "Error h&ling utilities",
+    attachmentSummary: "Error handling utilities",
   },
   {
     id: 20,
     name: "Code Review Process",
     notes: "Establish review guidelines",
     assignee: "Samantha Young",
+    assigneeColor: "#6B7280", // Hex color
     status: "In Progress",
     attachments: "2 files",
     attachmentSummary: "Review templates & guides",

@@ -14,6 +14,7 @@ import { Plus } from "lucide-react";
 import useTheme from "@/hooks/use-theme";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
+
 const TASK_HEADERS: string[] = [
   "ID",
   "Name",
@@ -22,7 +23,9 @@ const TASK_HEADERS: string[] = [
   "Status",
   "Attachments",
   "Attachment Summary",
+  "assigneeColor",
 ];
+
 const getColumnLabel = (index: number): string => {
   if (index < TASK_HEADERS.length) {
     return TASK_HEADERS[index];
@@ -40,12 +43,13 @@ const HEADER_TO_KEY: Record<string, keyof (typeof rowdata)[number]> = {
   Status: "status",
   Attachments: "attachments",
   "Attachment Summary": "attachmentSummary",
+  assigneeColor: "assigneeColor",
 };
 
 const makeData = (rows: number, columns: number) => {
   return range(rows).map((rowIndex) => {
     const rowData: Record<string, string | number> = {};
-    const task = rowdata[rowIndex]; // no `-1` anymore since we’re not reserving row 0 for headers
+    const task = rowdata[rowIndex];
 
     for (let colIndex = 0; colIndex < columns; colIndex++) {
       const colLabel = getColumnLabel(colIndex);
@@ -61,6 +65,7 @@ const makeData = (rows: number, columns: number) => {
     return rowData;
   });
 };
+
 const DoesRequireSmallColum = (i: number) => {
   return [0, 4, 5].includes(i);
 };
@@ -77,6 +82,7 @@ export default function DataGrid() {
       headerName: getColumnLabel(i),
       editable: true,
       width: DoesRequireSmallColum(i) ? 120 : 220,
+      // Corrected this line to pass the function as a reference, not invoking it
       cellRenderer: EditableCellRenderer,
     }));
   }, [COLUMNS_COUNT]);
@@ -140,6 +146,7 @@ export default function DataGrid() {
   );
 }
 
+// Editable cell renderer for other fields
 const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   value: string;
   node: {
@@ -149,6 +156,9 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   colDef: {
     field: string;
   };
+  data: {
+    assigneeColor: string;
+  };
 }) {
   const [value, setValue] = useState(params.value);
   const cellId = `cell-${params.node.rowIndex}-${params.colDef.field}`;
@@ -157,6 +167,11 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   const onBlur = useCallback(() => {
     params.node.setDataValue(params.colDef.field, value);
   }, [value, params]);
+
+  // Only apply background color if the column is "Assignee"
+  const isAssigneeColumn = params.colDef.field === "Assignee";
+  const assignee = params.value;
+  const assigneeColor = isAssigneeColumn && assignee ? params?.data?.assigneeColor : "";
 
   return (
     <div
@@ -168,10 +183,11 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onBlur={onBlur}
-        className="w-full h-full focus:outline-none bg-transparent text-sm px-2 pr-9"
+        className="w-full h-full focus:outline-none bg-transparent text-sm px-2 pr-9 inline-flex items-center p-1 rounded-full"
         style={{
           fontFamily: "Arial, sans-serif",
           boxSizing: "border-box",
+          backgroundColor: assigneeColor || 'transparent', // Only set background color for Assignee column
         }}
       />
       {hasData && (
