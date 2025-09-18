@@ -183,7 +183,7 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onBlur={onBlur}
-        className="w-full h-full focus:outline-none bg-transparent text-sm px-2 pr-9 inline-flex items-center p-1 rounded-full"
+        className="w-3/4 h-full focus:outline-none bg-transparent text-sm px-2 pr-9 inline-flex items-center p-1 rounded-full"
         style={{
           fontFamily: "Arial, sans-serif",
           boxSizing: "border-box",
