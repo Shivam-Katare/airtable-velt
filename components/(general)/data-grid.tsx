@@ -171,7 +171,8 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   // Only apply background color if the column is "Assignee"
   const isAssigneeColumn = params.colDef.field === "Assignee";
   const assignee = params.value;
-  const assigneeColor = isAssigneeColumn && assignee ? params?.data?.assigneeColor : "";
+  const assigneeColor =
+    isAssigneeColumn && assignee ? params?.data?.assigneeColor : "";
 
   return (
     <div
@@ -183,11 +184,13 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onBlur={onBlur}
-        className="w-3/4 h-full focus:outline-none bg-transparent text-sm px-2 pr-9 inline-flex items-center p-1 rounded-full"
+        className={`${
+          isAssigneeColumn ? "w-3/4" : "w-full"
+        } h-full focus:outline-none bg-transparent text-sm px-2 pr-9 inline-flex items-center p-1 rounded-full`}
         style={{
           fontFamily: "Arial, sans-serif",
           boxSizing: "border-box",
-          backgroundColor: assigneeColor || 'transparent', // Only set background color for Assignee column
+          backgroundColor: assigneeColor || "transparent", // Only set background color for Assignee column
         }}
       />
       {hasData && (
