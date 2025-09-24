@@ -110,7 +110,7 @@ export default function DataGrid() {
           theme == "light" ? "ag-theme-alpine" : "ag-theme-alpine-dark "
         } flex-1`}
       >
-        <VeltComments popoverMode={true} customAutocompleteSearch={true} />
+        <VeltComments popoverMode={true} customAutocompleteSearch={true}  darkMode={theme=="dark"}/>
 
         <AgGridReact
           ref={gridRef}
@@ -173,7 +173,7 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   const assignee = params.value;
   const assigneeColor =
     isAssigneeColumn && assignee ? params?.data?.assigneeColor : "";
-
+  const {theme}=useTheme()
   return (
     <div
       className={`relative w-full h-full group`}
@@ -199,6 +199,7 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
             <VeltCommentTool
               targetElementId={cellId}
               style={{ width: "18px", height: "18px" }}
+              darkMode={theme==="dark"}
             />
           </div>
         </div>
