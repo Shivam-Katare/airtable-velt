@@ -1,6 +1,5 @@
 "use client";
 
-import { rowdata } from "@/lib/constant";
 import { useSetDocument, VeltComments, VeltCommentTool } from "@veltdev/react";
 import {
   AllCommunityModule,
@@ -9,12 +8,16 @@ import {
 } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import React, { useCallback, useMemo, useState, useRef } from "react";
+import useTheme from "@/hooks/use-theme";
+import { rowdata } from "@/lib/constant";
 import { Button } from "../ui/button";
 import { Plus } from "lucide-react";
-import useTheme from "@/hooks/use-theme";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
+const range = (len: number) => Array.from({ length: len }, (_, i) => i);
+
+// Define the column headers to map to the task's keys
 const TASK_HEADERS: string[] = [
   "ID",
   "Name",
@@ -25,73 +28,48 @@ const TASK_HEADERS: string[] = [
   "Attachment Summary",
   "assigneeColor",
 ];
-
-const getColumnLabel = (index: number): string => {
-  if (index < TASK_HEADERS.length) {
-    return TASK_HEADERS[index];
-  }
-  return "";
+const DoesRequireSmallColum = (i: string) => {
+  return ["ID", "Status", "Attachments"].includes(i);
 };
-
-const range = (len: number) => Array.from({ length: len }, (_, i) => i);
-
-const HEADER_TO_KEY: Record<string, keyof (typeof rowdata)[number]> = {
-  ID: "id",
-  Name: "name",
-  Notes: "notes",
-  Assignee: "assignee",
-  Status: "status",
-  Attachments: "attachments",
-  "Attachment Summary": "attachmentSummary",
-  assigneeColor: "assigneeColor",
-};
-
 const makeData = (rows: number, columns: number) => {
-  return range(rows).map((rowIndex) => {
+  const taskData = rowdata;
+  const data = range(rows).map((rowIndex) => {
     const rowData: Record<string, string | number> = {};
-    const task = rowdata[rowIndex];
-
     for (let colIndex = 0; colIndex < columns; colIndex++) {
-      const colLabel = getColumnLabel(colIndex);
-
-      if (task && colIndex < TASK_HEADERS.length) {
-        const key = HEADER_TO_KEY[TASK_HEADERS[colIndex]];
-        rowData[colLabel] = task[key] ?? "";
+      const colLabel = TASK_HEADERS[colIndex]; // Use the key names directly
+      if (rowIndex === 0) {
+        rowData[colLabel] = colLabel || "";
       } else {
-        rowData[colLabel] = "";
+        if (colIndex < 8 && rowIndex - 1 < taskData.length) {
+          rowData[colLabel] = Object.values(taskData[rowIndex - 1])[colIndex];
+        } else {
+          rowData[colLabel] = "";
+        }
       }
     }
-
     return rowData;
   });
+  data.shift();
+  return data;
 };
 
-const DoesRequireSmallColum = (i: number) => {
-  return [0, 4, 5].includes(i);
-};
-
-export default function DataGrid() {
-  const COLUMNS_COUNT = 10;
-  const DEFAULT_ROWS_COUNT = 20;
+export default function Page() {
+  const COLUMNS_COUNT = 10; // Use TASK_HEADERS length to define column count
+  const DEFAULT_ROWS_COUNT = 25;
+  const { theme } = useTheme(); // Fetch the current theme (light or dark)
   const [rowData] = useState(() => makeData(DEFAULT_ROWS_COUNT, COLUMNS_COUNT));
   const gridRef = useRef<AgGridReact>(null);
 
   const columnDefs = useMemo(() => {
-    return range(COLUMNS_COUNT).map((i) => {
-      //Removing the assignerColor column to blank column
-      if (i === 7) {
-        i = 8;
-      }
-      return {
-        field: getColumnLabel(i),
-        headerName: getColumnLabel(i),
-        editable: true,
-        width: DoesRequireSmallColum(i) ? 120 : 220,
-        // Corrected this line to pass the function as a reference, not invoking it
-        cellRenderer: EditableCellRenderer,
-      };
-    });
+    return TASK_HEADERS.map((header) => ({
+      field: header, // Set the field to be the same as the header key
+      headerName: header, // Use header as the display name
+      editable: true,
+      width: DoesRequireSmallColum(header) ? 120 : 220,
+      cellRenderer: EditableCellRenderer,
+    }));
   }, [COLUMNS_COUNT]);
+
   const gridOptions = useMemo<GridOptions>(
     () => ({
       suppressDragLeaveHidesColumns: true,
@@ -107,20 +85,19 @@ export default function DataGrid() {
   );
 
   useSetDocument("airtable-inventory", { documentName: "stock-management" });
-  const { theme } = useTheme();
+
   return (
     <div className="flex-1 flex flex-col">
       <div
-        className={`${
-          theme == "light" ? "ag-theme-alpine" : "ag-theme-alpine-dark "
+        className={`ag-theme-${
+          theme === "dark" ? "alpine-dark" : "alpine"
         } flex-1`}
       >
         <VeltComments
           popoverMode={true}
           customAutocompleteSearch={true}
-          darkMode={theme == "dark"}
+          darkMode={theme === "dark"}
         />
-
         <AgGridReact
           ref={gridRef}
           rowData={rowData}
@@ -155,7 +132,6 @@ export default function DataGrid() {
   );
 }
 
-// Editable cell renderer for other fields
 const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   value: string;
   node: {
@@ -170,22 +146,23 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   };
 }) {
   const [value, setValue] = useState(params.value);
-  const cellId = `cell-${params.colDef.field}-${params.node.rowIndex}`;
+  const cellId = `cell-${params.node.rowIndex}-${params.colDef.field}`;
   const hasData = value && value.toString().trim() !== "";
+  const { theme } = useTheme();
 
   const onBlur = useCallback(() => {
     params.node.setDataValue(params.colDef.field, value);
   }, [value, params]);
-  const { theme } = useTheme();
+
   if (params.colDef.field === "assigneeColor") {
     return null;
   }
-
   // Only apply background color if the column is "Assignee"
   const isAssigneeColumn = params.colDef.field === "Assignee";
   const assignee = params.value;
   const assigneeColor =
     isAssigneeColumn && assignee ? params?.data?.assigneeColor : "";
+  console.log(assigneeColor);
   return (
     <div
       className={`relative w-full h-full group`}
@@ -197,12 +174,12 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
         onChange={(e) => setValue(e.target.value)}
         onBlur={onBlur}
         className={`${
-          isAssigneeColumn ? "w-3/4" : "w-full"
+          isAssigneeColumn ? "w-3/4 text-white " : "w-full"
         } h-full focus:outline-none bg-transparent text-sm px-2 pr-9 inline-flex items-center p-1 rounded-full`}
         style={{
           fontFamily: "Arial, sans-serif",
           boxSizing: "border-box",
-          backgroundColor: assigneeColor || "transparent", // Only set background color for Assignee column
+          backgroundColor: assigneeColor ?? "transparent", // Only set background color for Assignee column
         }}
       />
       {hasData && (
