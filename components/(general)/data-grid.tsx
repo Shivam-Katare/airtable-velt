@@ -77,16 +77,21 @@ export default function DataGrid() {
   const gridRef = useRef<AgGridReact>(null);
 
   const columnDefs = useMemo(() => {
-    return range(COLUMNS_COUNT).map((i) => ({
-      field: getColumnLabel(i),
-      headerName: getColumnLabel(i),
-      editable: true,
-      width: DoesRequireSmallColum(i) ? 120 : 220,
-      // Corrected this line to pass the function as a reference, not invoking it
-      cellRenderer: EditableCellRenderer,
-    }));
+    return range(COLUMNS_COUNT).map((i) => {
+      //Removing the assignerColor column to blank column
+      if (i === 7) {
+        i = 8;
+      }
+      return {
+        field: getColumnLabel(i),
+        headerName: getColumnLabel(i),
+        editable: true,
+        width: DoesRequireSmallColum(i) ? 120 : 220,
+        // Corrected this line to pass the function as a reference, not invoking it
+        cellRenderer: EditableCellRenderer,
+      };
+    });
   }, [COLUMNS_COUNT]);
-
   const gridOptions = useMemo<GridOptions>(
     () => ({
       suppressDragLeaveHidesColumns: true,
@@ -110,7 +115,11 @@ export default function DataGrid() {
           theme == "light" ? "ag-theme-alpine" : "ag-theme-alpine-dark "
         } flex-1`}
       >
-        <VeltComments popoverMode={true} customAutocompleteSearch={true}  darkMode={theme=="dark"}/>
+        <VeltComments
+          popoverMode={true}
+          customAutocompleteSearch={true}
+          darkMode={theme == "dark"}
+        />
 
         <AgGridReact
           ref={gridRef}
@@ -160,8 +169,11 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
     assigneeColor: string;
   };
 }) {
+  if (params.colDef.field === "assigneeColor") {
+    return null;
+  }
   const [value, setValue] = useState(params.value);
-  const cellId = `cell-${params.node.rowIndex}-${params.colDef.field}`;
+  const cellId = `cell-${params.colDef.field}-${params.node.rowIndex}`;
   const hasData = value && value.toString().trim() !== "";
 
   const onBlur = useCallback(() => {
@@ -173,7 +185,7 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   const assignee = params.value;
   const assigneeColor =
     isAssigneeColumn && assignee ? params?.data?.assigneeColor : "";
-  const {theme}=useTheme()
+  const { theme } = useTheme();
   return (
     <div
       className={`relative w-full h-full group`}
@@ -199,7 +211,7 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
             <VeltCommentTool
               targetElementId={cellId}
               style={{ width: "18px", height: "18px" }}
-              darkMode={theme==="dark"}
+              darkMode={theme === "dark"}
             />
           </div>
         </div>
