@@ -169,9 +169,6 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
     assigneeColor: string;
   };
 }) {
-  if (params.colDef.field === "assigneeColor") {
-    return null;
-  }
   const [value, setValue] = useState(params.value);
   const cellId = `cell-${params.colDef.field}-${params.node.rowIndex}`;
   const hasData = value && value.toString().trim() !== "";
@@ -179,13 +176,16 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
   const onBlur = useCallback(() => {
     params.node.setDataValue(params.colDef.field, value);
   }, [value, params]);
+  const { theme } = useTheme();
+  if (params.colDef.field === "assigneeColor") {
+    return null;
+  }
 
   // Only apply background color if the column is "Assignee"
   const isAssigneeColumn = params.colDef.field === "Assignee";
   const assignee = params.value;
   const assigneeColor =
     isAssigneeColumn && assignee ? params?.data?.assigneeColor : "";
-  const { theme } = useTheme();
   return (
     <div
       className={`relative w-full h-full group`}
