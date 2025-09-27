@@ -108,7 +108,7 @@ This project uses Velt SDK v4.5.0-beta.14 for real-time collaboration features:
 
 The application uses the following Velt configurations:
 
-- Document ID: "table-header-inventory"
+- Document ID: "airtable-inventory"
 - User authentication with predefined users
 - Custom comment bubble styling
 - Dark/Light mode support

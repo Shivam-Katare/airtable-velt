@@ -86,11 +86,11 @@ export function TopBar() {
         console.log("Velt user identified:", veltUser.userId);
         await client.setDocuments([
           {
-            id: "table-header-inventory",
-            metadata: { documentName: "table-header-inventory" },
+            id: "airtable-inventory",
+            metadata: { documentName: "airtable-inventory" },
           },
         ]);
-        console.log("Velt documents set: table-header-inventory");
+        console.log("Velt documents set: airtable-inventory");
       } catch (error) {
         console.error("Error initializing Velt:", error);
       } finally {

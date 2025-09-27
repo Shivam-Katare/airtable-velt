@@ -106,7 +106,7 @@ export default function DataGrid() {
     []
   );
 
-  useSetDocument("table-header-inventory", { documentName: "CRM" });
+  useSetDocument("airtable-inventory", { documentName: "stock-management" });
   const { theme } = useTheme();
   return (
     <div className="flex-1 flex flex-col">
