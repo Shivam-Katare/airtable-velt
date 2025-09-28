@@ -124,7 +124,7 @@ export default function Page() {
             Add...
           </Button>
           <span className="text-sm text-muted-foreground ml-4">
-            {rowData.length} records
+            {rowdata.length} records
           </span>
         </div>
       </div>
