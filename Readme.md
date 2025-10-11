@@ -1,4 +1,4 @@
-# Customer.io Velt Example (Next.js)
+# Airtable Velt Example (Next.js)
 
 An Airtable clone built with Next.js, Tailwind CSS, Radix UI and [Velt](https://velt.dev), demonstrating real-time commenting and multi-user collaboration applications.
 
