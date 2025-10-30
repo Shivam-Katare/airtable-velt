@@ -20,12 +20,10 @@ An Airtable clone built with Next.js, Tailwind CSS, Radix UI and [Velt](https://
 
 - **Framework**: [Next.js](https://nextjs.org/) (App Router)
 - **UI**: [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/)
-- **Editor**: [Tiptap](https://tiptap.dev/)
 - **Collaboration**: [Velt](https://velt.dev/)
 - **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **Other**: [Radix UI](https://www.radix-ui.com/), [TanStack React Query](https://tanstack.com/query/latest)
-
+- **Other**: [Radix UI](https://www.radix-ui.com/)
 ---
 
 ## Prerequisites
@@ -87,7 +85,7 @@ spreadsheet/
 
 ## Velt Integration
 
-This project uses Velt SDK v4.5.0-beta.14 for real-time collaboration features:
+This project uses Velt SDK v4.5.8-beta.1  for real-time collaboration features:
 
 ### Core Features
 
