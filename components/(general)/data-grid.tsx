@@ -12,6 +12,7 @@ import useTheme from "@/hooks/use-theme";
 import { rowdata } from "@/lib/constant";
 import { Button } from "../ui/button";
 import { Plus } from "lucide-react";
+import { AttachmentCell } from "@/components/attachments/attachment-cell";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -34,14 +35,16 @@ const DoesRequireSmallColum = (i: string) => {
 const makeData = (rows: number, columns: number) => {
   const taskData = rowdata;
   const data = range(rows).map((rowIndex) => {
-    const rowData: Record<string, string | number> = {};
+    const rowData: Record<string, any> = {};
     for (let colIndex = 0; colIndex < columns; colIndex++) {
       const colLabel = TASK_HEADERS[colIndex]; // Use the key names directly
       if (rowIndex === 0) {
         rowData[colLabel] = colLabel || "";
       } else {
         if (colIndex < 8 && rowIndex - 1 < taskData.length) {
-          rowData[colLabel] = Object.values(taskData[rowIndex - 1])[colIndex];
+          const value = Object.values(taskData[rowIndex - 1])[colIndex];
+          // Handle array values (like attachments)
+          rowData[colLabel] = Array.isArray(value) ? value : value;
         } else {
           rowData[colLabel] = "";
         }
@@ -64,9 +67,16 @@ export default function Page() {
     return TASK_HEADERS.map((header) => ({
       field: header, // Set the field to be the same as the header key
       headerName: header, // Use header as the display name
-      editable: true,
-      width: DoesRequireSmallColum(header) ? 120 : 220,
-      cellRenderer: EditableCellRenderer,
+      editable: header !== "Attachments", // Attachments column is not directly editable
+      width: DoesRequireSmallColum(header)
+        ? 120
+        : header === "Attachments"
+        ? 200
+        : 220,
+      cellRenderer:
+        header === "Attachments"
+          ? AttachmentCellRenderer
+          : EditableCellRenderer,
     }));
   }, [COLUMNS_COUNT]);
 
@@ -196,3 +206,14 @@ const EditableCellRenderer = React.memo(function EditableCellRenderer(params: {
     </div>
   );
 });
+
+// Attachment Cell Renderer wrapper
+const AttachmentCellRenderer = React.memo(
+  function AttachmentCellRenderer(params: {
+    node: {
+      id: string;
+    };
+  }) {
+    return <AttachmentCell rowId={params.node.id || "0"} />;
+  }
+);
