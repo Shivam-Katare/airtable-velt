@@ -12,6 +12,7 @@ import useTheme from "@/hooks/use-theme";
 import { rowdata } from "@/lib/constant";
 import { Button } from "../ui/button";
 import { Plus } from "lucide-react";
+import { AttachmentCellRenderer } from "./attachment-cell-renderer";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -34,7 +35,7 @@ const DoesRequireSmallColum = (i: string) => {
 const makeData = (rows: number, columns: number) => {
   const taskData = rowdata;
   const data = range(rows).map((rowIndex) => {
-    const rowData: Record<string, string | number> = {};
+    const rowData: Record<string, any> = {};
     for (let colIndex = 0; colIndex < columns; colIndex++) {
       const colLabel = TASK_HEADERS[colIndex]; // Use the key names directly
       if (rowIndex === 0) {
@@ -64,9 +65,12 @@ export default function Page() {
     return TASK_HEADERS.map((header) => ({
       field: header, // Set the field to be the same as the header key
       headerName: header, // Use header as the display name
-      editable: true,
+      editable: header !== "Attachments", // Attachments column is not editable
       width: DoesRequireSmallColum(header) ? 120 : 220,
-      cellRenderer: EditableCellRenderer,
+      cellRenderer:
+        header === "Attachments"
+          ? AttachmentCellRenderer
+          : EditableCellRenderer,
     }));
   }, [COLUMNS_COUNT]);
 
